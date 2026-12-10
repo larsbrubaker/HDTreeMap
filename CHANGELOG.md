@@ -2,7 +2,7 @@
 
 All notable changes to HDTreeMap are documented here.
 
-## Unreleased
+## 0.2.0 — 2026-12-10
 
 ### Added
 - A third shading style, **Bevel**: each file is a raised tile with an even fill, a light
@@ -19,6 +19,10 @@ All notable changes to HDTreeMap are documented here.
 - `run-windows.cmd`: the Windows counterpart of `run-mac.command`, a double-click
   launcher that builds a release binary and starts the app, passing its arguments through
   (`[PATH | --demo ID]`).
+- **Delete Permanently**: removes a file or folder for good, skipping the trash. It sits after
+  Move to Trash in the right-click and Edit menus, on Shift+Delete (Option+Cmd+Backspace on a Mac).
+- A Windows setup program (`hdtreemap-<version>-windows-x86_64-setup.exe`) is published beside
+  the zip, built by NativeInstaller's shared release workflow.
 
 ## 0.1.1 — 2026-10-10
 

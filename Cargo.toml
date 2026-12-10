@@ -12,7 +12,7 @@ members = ["hdtreemap-core", "hdtreemap-native", "hdtreemap-wasm"]
 default-members = ["hdtreemap-core", "hdtreemap-native"]
 
 [workspace.package]
-version = "0.1.1"
+version = "0.2.0"
 edition = "2021"
 # The highest rust-version among the locked dependencies: sysinfo 0.39 requires 1.95
 # (wgpu 29, under agg-gui-shell / agg-gui-web-shell, needs 1.87).
