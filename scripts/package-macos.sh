@@ -4,7 +4,8 @@
 # icon from assets/icon/hdtreemap.icns. The bundle is ad-hoc signed only (no Developer
 # ID), so Gatekeeper asks before the first launch; the README says how to open it.
 #
-# Used by .github/workflows/release.yml, and runnable locally:
+# For local builds (release.yml now packages macOS with NativeInstaller's shared workflow and
+# its own package-macos.sh):
 #   scripts/package-macos.sh [OUT_DIR]      (default: dist/)
 # Needs both Rust targets: rustup target add aarch64-apple-darwin x86_64-apple-darwin
 set -euo pipefail
