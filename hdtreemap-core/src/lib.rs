@@ -49,10 +49,29 @@ pub const APP_TITLE: &str = "HDTreeMap";
 /// Build the whole app over `state`, using `platform` for OS services. Call
 /// [`install_theme_and_fonts`] first.
 pub fn build_app(state: AppState, platform: Rc<dyn PlatformServices>, fonts: Fonts) -> App {
+    build_app_with(state, platform, fonts, Vec::new())
+}
+
+/// [`build_app`] with `overlays` stacked above the app: sheets a shell owns, such as the native
+/// shell's crash-report prompt (the crash reporter is native-only, so the core does not
+/// depend on it).
+pub fn build_app_with(
+    state: AppState,
+    platform: Rc<dyn PlatformServices>,
+    fonts: Fonts,
+    overlays: Vec<Box<dyn agg_gui::Widget>>,
+) -> App {
     state::install_scan_pump();
     // The remembered theme (light by default), over whatever was installed before.
     state.apply_theme();
-    let root = ui::build_root(state, platform, fonts);
+    let mut root = ui::build_root(state, platform, fonts);
+    if !overlays.is_empty() {
+        let mut stack = agg_gui::Stack::new().add(root);
+        for overlay in overlays {
+            stack = stack.add(overlay);
+        }
+        root = Box::new(stack);
+    }
     if render::stats_enabled() {
         App::new(Box::new(ui::frame_stats::FrameStats::new(root)))
     } else {

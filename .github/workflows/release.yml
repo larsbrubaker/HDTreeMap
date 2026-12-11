@@ -30,3 +30,7 @@ jobs:
       icns: assets/icon/hdtreemap.icns
       uninstall-guid: "{0988D91D-8AC5-4DD9-8C11-A875EDB4D7C6}"
       macos-category: public.app-category.utilities
+    # The app's CrashReporter ingest key: compiled into the release build, and used to upload
+    # its symbols. Without it the release still builds, but never sends crash reports.
+    secrets:
+      CRASH_REPORTER_KEY: ${{ secrets.CRASH_REPORTER_KEY }}

@@ -33,7 +33,7 @@ use agg_gui_shell::{RedrawPolicy, ShellConfig, ShellControl, ShellError, ShellHo
 use hdtreemap_core::platform::{DemoPlatform, PlatformServices};
 use hdtreemap_core::state::ScanTarget;
 use hdtreemap_core::ui::commands::Commands;
-use hdtreemap_core::{build_app, install_theme_and_fonts, AppState, APP_TITLE};
+use hdtreemap_core::{build_app_with, install_theme_and_fonts, AppState, APP_TITLE};
 
 use cli::Command;
 
@@ -123,6 +123,16 @@ fn run_app(
     if let Some(dir) = &settings_dir {
         config = config.with_bounds_store(persist::FileBounds::new(dir));
     }
+    // Panic reports go beside the settings and are offered on the next start. Release builds
+    // carry the ingest key (CRASH_REPORTER_KEY, the release workflow's secret); other builds
+    // keep reports but never send them. Screenshot runs have no settings folder and no reports.
+    let reporter = settings_dir.as_ref().map(|dir| {
+        crash_report::install(crash_report::Config::new(
+            env!("CARGO_PKG_VERSION"),
+            option_env!("CRASH_REPORTER_KEY"),
+            dir.clone(),
+        ))
+    });
 
     agg_gui_shell::run(config, move |init| {
         let fonts = install_theme_and_fonts(init.device_scale()).map_err(ShellError::app)?;
@@ -153,7 +163,21 @@ fn run_app(
             script: show::Show::from_env().map(show::Script::new),
             window_theme,
         };
-        let app = build_app(state, platform, fonts);
+        // Reports a previous run left: send them, or ask once (the answer is remembered).
+        let mut overlays = Vec::new();
+        if let Some(reporter) = &reporter {
+            match reporter.next_step() {
+                crash_report::NextStep::Send => reporter.send_pending(),
+                crash_report::NextStep::Ask(count) => overlays.push(crash_report::prompt::sheet(
+                    reporter,
+                    APP_TITLE,
+                    count,
+                    std::sync::Arc::clone(&fonts.ui),
+                )),
+                crash_report::NextStep::Nothing => {}
+            }
+        }
+        let app = build_app_with(state, platform, fonts, overlays);
         Ok((app, host))
     })
 }
