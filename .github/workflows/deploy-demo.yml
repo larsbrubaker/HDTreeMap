@@ -22,8 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Sibling agg-gui checkout — required by [patch.crates-io] and the agg-gui-web-shell
-      # path dependency in Cargo.toml. See CLAUDE.md.
+      # Sibling agg-gui checkout — required by [patch.crates-io] in Cargo.toml. See CLAUDE.md.
       - name: Clone agg-gui sibling
         run: |
           git clone --depth 1 https://github.com/larsbrubaker/agg-gui.git ../agg-gui

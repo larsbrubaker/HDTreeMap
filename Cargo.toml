@@ -26,12 +26,11 @@ keywords = ["disk-usage", "treemap", "du", "gui", "agg-gui"]
 categories = ["filesystem", "visualization", "gui"]
 
 [workspace.dependencies]
-agg-gui = "0.8.2"
+agg-gui = "0.9.0"
 # Published native shell (winit event loop + wgpu present + input plumbing).
-agg-gui-shell = "0.10.1"
-# Turn-key browser shell. Not published to crates.io yet, so it is a path dependency on the
-# sibling agg-gui checkout (CI clones it there too).
-agg-gui-web-shell = { path = "../agg-gui/agg-gui-web-shell" }
+agg-gui-shell = "0.11.0"
+# Turn-key browser shell.
+agg-gui-web-shell = "0.10.0"
 
 # ---------------------------------------------------------------------------
 # Local development override — see CLAUDE.md "Local development uses agg-gui
@@ -41,6 +40,7 @@ agg-gui-web-shell = { path = "../agg-gui/agg-gui-web-shell" }
 [patch.crates-io]
 agg-gui = { path = "../agg-gui/agg-gui" }
 agg-gui-shell = { path = "../agg-gui/agg-gui-shell" }
+agg-gui-web-shell = { path = "../agg-gui/agg-gui-web-shell" }
 
 # ---------------------------------------------------------------------------
 # Debug-build optimization. BOTH sections are required (see the comment in
